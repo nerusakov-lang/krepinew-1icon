@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Генератор иконки</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+        }
+        h1 {
+            color: #ff8c00;
+            margin-bottom: 30px;
+        }
+        canvas {
+            border: 2px solid #ff8c00;
+            background: white;
+            margin: 20px;
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        button {
+            background: #ff8c00;
+            color: #1a1a1a;
+            border: none;
+            padding: 12px 24px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #ffaa33;
+        }
+        .info {
+            color: #d0d0d0;
+            margin-top: 20px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔧 Генератор иконки приложения</h1>
+    
+    <div>
+        <h3 style="color: #ff8c00;">Оранжевая иконка с молотком</h3>
+        <canvas id="canvas" width="192" height="192"></canvas>
+        
+        <div class="buttons">
+            <button onclick="downloadIcon('192x192', 'icon-192.png')">Скачать 192×192</button>
+            <button onclick="downloadIcon('180x180', 'icon-180.png')">Скачать 180×180 (iOS)</button>
+        </div>
+        
+        <div class="info">
+            <p>Сохраните эти иконки в папку github-krepya/</p>
+            <p>Потом обновите manifest.json и index.html чтобы использовать их</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function drawIcon(size) {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    canvas.width = size;
+    canvas.height = size;
+    
+    // Оранжевый фон
+    ctx.fillStyle = '#ff8c00';
+    ctx.fillRect(0, 0, size, size);
+    
+    // Скругленные углы
+    const radius = size * 0.25;
+    ctx.clearRect(0, 0, radius, radius);
+    ctx.fillStyle = '#ff8c00';
+    ctx.beginPath();
+    ctx.arc(radius, radius, radius, Math.PI, Math.PI * 1.5);
+    ctx.fill();
+    
+    ctx.clearRect(size - radius, 0, radius, radius);
+    ctx.beginPath();
+    ctx.arc(size - radius, radius, radius, Math.PI * 1.5, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.clearRect(0, size - radius, radius, radius);
+    ctx.beginPath();
+    ctx.arc(radius, size - radius, radius, Math.PI * 0.5, Math.PI);
+    ctx.fill();
+    
+    ctx.clearRect(size - radius, size - radius, radius, radius);
+    ctx.beginPath();
+    ctx.arc(size - radius, size - radius, radius, 0, Math.PI * 0.5);
+    ctx.fill();
+    
+    // Молоток (чёрный)
+    const hammerScale = size / 192;
+    drawHammer(ctx, size / 2, size / 2, hammerScale);
+}
+
+function drawHammer(ctx, centerX, centerY, scale) {
+    ctx.fillStyle = '#000000';
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 2 * scale;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    
+    // Ручка молотка
+    ctx.beginPath();
+    ctx.moveTo(centerX, centerY + 20 * scale);
+    ctx.lineTo(centerX, centerY - 40 * scale);
+    ctx.stroke();
+    
+    // Головка молотка (квадрат)
+    const headSize = 30 * scale;
+    ctx.fillRect(
+        centerX - headSize / 2,
+        centerY - 50 * scale,
+        headSize,
+        headSize
+    );
+    
+    // Верхняя часть головки (тёмнее)
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+    ctx.fillRect(
+        centerX - headSize / 2,
+        centerY - 50 * scale,
+        headSize,
+        headSize / 3
+    );
+}
+
+function downloadIcon(sizeStr, filename) {
+    const [width, height] = sizeStr.split('x').map(Number);
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    
+    const ctx = canvas.getContext('2d');
+    
+    // Оранжевый фон
+    ctx.fillStyle = '#ff8c00';
+    ctx.fillRect(0, 0, width, height);
+    
+    // Скругленные углы для iOS
+    const radius = width * 0.25;
+    ctx.clearRect(0, 0, radius, radius);
+    ctx.fillStyle = '#ff8c00';
+    ctx.beginPath();
+    ctx.arc(radius, radius, radius, Math.PI, Math.PI * 1.5);
+    ctx.fill();
+    
+    ctx.clearRect(width - radius, 0, radius, radius);
+    ctx.beginPath();
+    ctx.arc(width - radius, radius, radius, Math.PI * 1.5, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.clearRect(0, height - radius, radius, radius);
+    ctx.beginPath();
+    ctx.arc(radius, height - radius, radius, Math.PI * 0.5, Math.PI);
+    ctx.fill();
+    
+    ctx.clearRect(width - radius, height - radius, radius, radius);
+    ctx.beginPath();
+    ctx.arc(width - radius, height - radius, radius, 0, Math.PI * 0.5);
+    ctx.fill();
+    
+    // Молоток
+    const hammerScale = width / 192;
+    drawHammer(ctx, width / 2, height / 2, hammerScale);
+    
+    // Скачиваю
+    canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+        
+        alert(`✅ Иконка ${filename} скачана!`);
+    });
+}
+
+// Отрисовываю при загрузке
+window.addEventListener('load', () => {
+    drawIcon(192);
+});
+</script>
+
+</body>
+</html>

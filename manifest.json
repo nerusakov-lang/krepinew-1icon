@@ -1,0 +1,47 @@
+{
+  "name": "Учебные карты деревянных крепей",
+  "short_name": "Крепи карты",
+  "description": "Методическое пособие Б-До 6/24 | Аварийно-спасательные работы",
+  "start_url": "/krepya-karty/",
+  "scope": "/krepya-karty/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#252525",
+  "theme_color": "#ff8c00",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "categories": ["education", "reference"],
+  "prefer_related_applications": false
+}

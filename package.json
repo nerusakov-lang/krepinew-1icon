@@ -1,0 +1,18 @@
+{
+  "name": "krepya-karty",
+  "version": "1.0.0",
+  "description": "Учебные карты деревянных крепей - Методическое пособие Б-До 6/24",
+  "main": "index.html",
+  "keywords": [
+    "аварийно-спасательные работы",
+    "деревянные крепи",
+    "конструкции",
+    "учебное пособие"
+  ],
+  "author": "Emergency Services Training",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ваш-username/krepya-karty"
+  }
+}
